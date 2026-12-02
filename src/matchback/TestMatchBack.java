@@ -58,6 +58,7 @@ public class TestMatchBack {
         testMatchingRules();
         testCategories(folder);
         testPosters();
+        testDemoReports(folder);
         System.out.println("PASS: scoring, category normalization, status search, CSV compatibility, manual and pair closure, persisted links and failed-write rollback");
     }
 
@@ -181,6 +182,26 @@ public class TestMatchBack {
 
     private static void check(boolean condition, String message) {
         if (!condition) throw new AssertionError(message);
+    }
+
+    private static void testDemoReports(Path folder) throws Exception {
+        Path demoCopy = folder.resolve("demo-reports.csv");
+        Files.copy(Path.of("examples", "reports-demo.csv"), demoCopy);
+        ReportRepository demo = new CsvReportRepository(demoCopy);
+        LostItem lost = (LostItem) findReport(demo, "DEMO-L1");
+        RuleBasedMatcher matcher = new RuleBasedMatcher();
+        MatchResult strongest = matcher.match(lost, (FoundItem) findReport(demo, "DEMO-F1"));
+        MatchResult alternative = matcher.match(lost, (FoundItem) findReport(demo, "DEMO-F2"));
+        MatchResult unrelated = matcher.match(lost, (FoundItem) findReport(demo, "DEMO-F3"));
+        check(strongest.getScore() == 77, "Realistic wallet example should score 77/100");
+        check(alternative.getScore() == 61, "Different-colour wallet should score 61/100");
+        check(unrelated.getScore() == 8, "Unrelated backpack should score only for nearby dates");
+        check(strongest.compareTo(alternative) < 0 && alternative.compareTo(unrelated) < 0,
+            "The realistic examples should rank strongest to weakest");
+        check(strongest.getReasons().contains("Partially matching location (+10)")
+            && strongest.getReasons().contains("Dates within seven days (+8)")
+            && strongest.getReasons().contains("Description keyword overlap (+9)"),
+            "The imperfect match must explain where its points come from");
     }
 
     private static void testPosters() {

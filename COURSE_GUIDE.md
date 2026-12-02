@@ -71,6 +71,13 @@ four different words. Description points are round(15 * 2 / 4) = 8. If category,
 colour, location, and dates receive full points, the total is 30+20+20+15+8 = 93.
 Each awarded criterion adds a reason to the result, which is displayed in the UI.
 
+The downloadable demo uses a less exact example: a black zip wallet reported at
+Main Library and a small black leather wallet found at Library entrance three
+days later. Its score is 30 (category) + 20 (colour) + 10 (partial location) + 8
+(dates within seven days) + 9 (description overlap) = 77/100. Another brown wallet
+scores 61, while an unrelated backpack scores 8. These fictional examples show
+why ranking and manual confirmation matter; the algorithm is unchanged.
+
 Item name and private identifying details are not scoring inputs. A score is a
 similarity measure, not proof of ownership. New reports scoring at least 70 can
 trigger a notification; the matches list displays all active found candidates.

@@ -88,9 +88,18 @@ For fictional demo reports, **before entering your own reports**, create a `data
 folder and copy `examples/reports-demo.csv` into it as `reports.csv`. Do not replace
 an existing reports file you want to keep. Restart the app after copying.
 
-Demo: choose missing report `DEMO-L1` in Possible Matches. `DEMO-F1` scores 100/100.
-The other found report scores lower. Confirm a return to close both reports,
-then restart to demonstrate persistence.
+Demo: choose missing report `DEMO-L1` in Possible Matches. A black wallet was lost
+at the Main Library; a finder describes a small leather wallet at the library
+entrance three days later. They use different descriptions and locations:
+
+| Candidate | Score | Explanation |
+| --- | --- | --- |
+| Small black leather wallet | 77/100 | Same category and colour, partial location, three-day gap, partial description |
+| Brown wallet with cards | 61/100 | Same category and exact location, different colour, limited description overlap |
+| Blue backpack | 8/100 | Only the date proximity contributes |
+
+These are fictional demonstration reports scored by the unchanged matching rules.
+Confirm a return to close both reports, then restart to demonstrate persistence.
 
 ## Features
 
