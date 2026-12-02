@@ -17,7 +17,6 @@ import java.util.Locale;
 
 public class CsvReportRepository implements ReportRepository {
     private final Path file;
-    // Week 4: one ArrayList stores both LostItem and FoundItem objects.
     private final ArrayList<ItemReport> reports = new ArrayList<>();
 
     public CsvReportRepository(Path file) throws IOException {

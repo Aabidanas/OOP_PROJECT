@@ -36,7 +36,6 @@ public class ReportsPanel extends JPanel {
     }
 
     private static ListCellRenderer<ItemReport> reportRenderer() {
-        // Week 6: this anonymous class implements the ListCellRenderer interface.
         return new ListCellRenderer<ItemReport>() {
             @Override
             public Component getListCellRendererComponent(JList<? extends ItemReport> list,

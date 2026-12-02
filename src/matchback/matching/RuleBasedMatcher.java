@@ -65,7 +65,7 @@ public class RuleBasedMatcher implements MatchingStrategy {
     }
 
     private static List<String> words(String text) {
-        // Weeks 3 and 4: tokenize a string, then keep each useful word once.
+        // Keep each useful word once so repetition does not increase the score.
         StringBuilder cleaned = new StringBuilder();
         for (int i = 0; i < text.length(); i++) {
             char letter = text.charAt(i);

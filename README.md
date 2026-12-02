@@ -130,18 +130,18 @@ Captured from the running app with fictional demo data:
 ![Possible matches and score explanations](docs/screenshots/03-matches.png)
 ![Lost-item poster preview](docs/screenshots/04-poster.png)
 
-## Code and five-person explanation split
+## Project modules
 
-| Person | Files | Main topic |
+| Module | Files | Purpose |
 | --- | --- | --- |
-| 1 | ItemReport, LostItem, FoundItem, ItemCategory | Models, encapsulation, inheritance |
-| 2 | RegistrationPanel, ReportsPanel, UiSupport, PosterDialog | Forms, search, events, posters, errors |
-| 3 | MatchingStrategy, RuleBasedMatcher, MatchResult | Strategy, scoring, keyword overlap, Comparable |
-| 4 | MatchBackApp, MatchingPanel, ReportDisplay | Startup, coordination, comparison, closure |
-| 5 | ReportRepository, CsvReportRepository, CsvSupport, TestMatchBack | CSV persistence, copying/rollback, tests |
+| Models | ItemReport, LostItem, FoundItem, ItemCategory | Report data and category validation |
+| Reporting | RegistrationPanel, ReportsPanel, UiSupport, PosterDialog | Forms, search, posters, error dialogs |
+| Matching | MatchingStrategy, RuleBasedMatcher, MatchResult | Scoring and ranking |
+| Application | MatchBackApp, MatchingPanel, ReportDisplay | Startup, comparison, case closure |
+| Storage and tests | ReportRepository, CsvReportRepository, CsvSupport, TestMatchBack | CSV persistence and regression tests |
 
-Source is under `src/matchback`. See [COURSE_GUIDE.md](COURSE_GUIDE.md) for code
-explanations and [integration decisions](docs/INTEGRATION_DECISIONS.md).
+Source is under `src/matchback`. See [Architecture](docs/ARCHITECTURE.md) for
+the class relationships, scoring rules, and storage format.
 
 ## Troubleshooting
 
@@ -151,6 +151,3 @@ explanations and [integration decisions](docs/INTEGRATION_DECISIONS.md).
 - **CSV startup error:** back up your data file before inspecting or moving it
   aside to start empty. Do not remove reports you need.
 - **Printing unavailable:** install/configure a printer or PDF printer.
-
-The formal project report and printed report/demo are separate submission
-requirements; this repository does not claim they are completed.
