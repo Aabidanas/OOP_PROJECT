@@ -7,6 +7,8 @@
 /build/
 /out/
 /bin/
+/dist/
+/tmp/
 .gradle/
 
 # IDE-specific local files

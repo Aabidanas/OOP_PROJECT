@@ -1,50 +1,29 @@
-# MatchBack — Team Decisions & Integration
+# MatchBack - Integrated implementation decisions
 
-This file records **proposed and approved** shared decisions. Do not infer approval merely because a proposal appears here.
+This replaces the initial planning-only checklist with decisions reflected in the
+current code. It does not claim a team vote or completion of report/demo requirements.
 
-## Approved baseline from the master brief
+- **Runtime:** JDK 11+, desktop Swing, no external libraries.
+- **Build:** Windows batch and Bash scripts compile UTF-8 source and generate
+  dist/MatchBack.jar with matchback.ui.MatchBackApp as the entry point.
+- **Packages:** model, matching, repository, ui. Five presentation responsibilities
+  are described in README.md without creating artificial packages.
+- **Models:** abstract ItemReport, LostItem, FoundItem; normalized category labels.
+- **Matching:** MatchingStrategy implemented by RuleBasedMatcher. Category 30,
+  colour 20, location up to 20, dates up to 15, description up to 15. MatchResult
+  implements Comparable. Scores are similarities, not ownership probabilities.
+- **Storage:** UTF-8 data/reports.csv. Older ten-column rows remain readable;
+  the eleventh column holds the paired report ID. Actual local reports are
+  ignored by Git; examples contain fictional demo data.
+- **Closure:** lost/found pairing saves closed copies together. A failed write
+  restores original list entries. Manual closure also saves a copy.
+- **Claims:** removed at the user's request; paired closure is in Possible Matches.
+- **GUI:** separate ReportsPanel, RegistrationPanel, MatchingPanel. A Runnable
+  callback coordinates refreshes without starting a new thread.
+- **Posters:** PosterDialog uses JTextArea and built-in printing. Private notes
+  are excluded; editing a preview does not change a stored report.
+- **Validation:** TestMatchBack exercises persistence, matching, categories,
+  status search, posters, pairing, and simulated storage failures using temporary files.
 
-- Application: Java desktop lost-and-found matching system using Swing.
-- Storage: local file handling (exact file format pending).
-- Matching: explainable rule-based scores, with weights initially proposed at 30/20/20/15/15.
-- Module ownership: `matchback.model`, `matchback.matching`, `matchback.ui`, `matchback.repository`, `matchback.claims`.
-- AI integration is outside the initial implementation.
-- `main` should contain reviewed code; members use their named feature branches.
-- Submission: 30 November 2026; demo: 4–7 December 2026.
-
-## Pending team decisions (not yet approved)
-
-| Decision | Affected modules | Status |
-| --- | --- | --- |
-| Java/JDK version and build/run procedure | All five | Pending |
-| Shared `ItemReport` fields, constructors, accessors, validation | Model, matching, UI, storage, claims | Pending |
-| `LostItem` / `FoundItem` status names and transition rules | Model, UI, storage, claims | Pending |
-| Matching interface signature, inputs, `MatchResult` contract | Model, matching, UI | Pending |
-| Local storage format, path and schema/versioning | Model, storage, claims, UI | Pending |
-| Claim interface, private verification data handling | Model, claims, UI, storage | Pending |
-| Service/coordinator wiring between Swing and modules | UI, matching, storage, claims, model | Pending |
-
-## Decision template
-
-### Decision ID: D-XXX — Title
-- **Status:** Proposed / Approved / Superseded
-- **Date:**
-- **Owners and affected modules:**
-- **Decision and rationale:**
-- **Exact Java API signatures or schema, if relevant:**
-- **Migration/compatibility implications:**
-- **Evidence of team approval (issue/PR link):**
-
-## Integration acceptance checklist
-
-- [ ] All member branches are reviewed before merging into `main`
-- [ ] Application compiles and starts with the documented JDK
-- [ ] Lost/found registration works and creates unique report IDs
-- [ ] Reports persist after application restart
-- [ ] Suggested matches show scores and explanations
-- [ ] Claims and private identifiers are handled safely
-- [ ] Search/filter and dashboard interactions work
-- [ ] Error cases are checked without crashing
-- [ ] Report, UML, screenshots, and demo are ready
-
-**Important:** Checklist items are unverified until tested. This file is not proof of implementation.
+Course constraints and standard-library helpers are explained in COURSE_GUIDE.md.
+The formal report, UML, team attendance, and demo rehearsal remain separate work.

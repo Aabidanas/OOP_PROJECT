@@ -1,56 +1,147 @@
-# MatchBack — Java Lost-and-Found Matching System
+# MatchBack - Lost and Found
 
-**CS F213 Object Oriented Programming · BITS Pilani, Dubai Campus · 2026–27**
+A Java Swing desktop application for CS F213 Object Oriented Programming,
+BITS Pilani Dubai, Semester I 2026-27.
 
-MatchBack is a planned Java Swing desktop application for reporting lost and found belongings, ranking potential matches using explainable rule-based scoring, and handling ownership claims.
+Report lost/found items, compare ranked matches with explained scores, pair
+reports and close both cases after return, and print lost/found posters.
+Reports and case links are saved locally in CSV files.
 
-> **Project status:** Repository setup in progress. No application functionality has been implemented or tested in this repository yet.
+## Requirements
 
-## Scope
+- **JDK 11 or newer** (JDK 17 recommended).
+- Windows, macOS, or Linux with a **desktop display**.
+- No Maven, Gradle, database server, or external Java libraries.
 
-The approved master brief calls for:
-- Lost and found item registration, each with a unique report ID
-- Explainable rule-based matching and ranked similarity scores (not verified probabilities)
-- Search and filtering
-- Ownership claims and review, while keeping private identifying details out of public listings
-- Local data persistence across application restarts
-- A Java Swing dashboard and forms
+If needed, install a JDK such as [Eclipse Temurin](https://adoptium.net/), enable
+its PATH/JAVA_HOME options, and reopen your terminal. Verify both commands:
 
-Initial proposed matching weights: category 30, colour 20, location 20, date proximity 15, description similarity 15 (100 total). These are **proposed**, not a final scoring contract.
+```text
+java -version
+javac -version
+```
 
-## Module ownership
+Both must report version 11 or newer. A runtime alone cannot compile the source.
+If JAVA_HOME is set, the scripts use its bin folder first.
 
-| Member | Responsibility | Java package | Feature branch |
-| --- | --- | --- | --- |
-| 1 | Core architecture / models | `matchback.model` | `feature/core-models` |
-| 2 | Matching engine | `matchback.matching` | `feature/matching-engine` |
-| 3 | Swing GUI | `matchback.ui` | `feature/gui` |
-| 4 | Storage / search | `matchback.repository` | `feature/storage` |
-| 5 | Claims / verification | `matchback.claims` | `feature/claims` |
+## Download and run
 
-These packages and responsibilities reflect the master brief. They do not indicate that classes already exist.
+Choose **Code > Download ZIP** on GitHub, then **extract** the ZIP. Or clone:
 
-## Team workflow
+```text
+git clone https://github.com/Aabidanas/OOP_PROJECT.git
+cd OOP_PROJECT
+```
 
-1. Agree on Java version, storage format, project build/run setup, and shared model/interface contracts **before** implementing code that depends on them.
-2. Each member works in their own feature branch and package.
-3. Commit and push working changes; open a pull request for review before merging into `main`.
-4. Do not change shared constructors, class names, method signatures, or data types without coordination with affected members.
-5. Track architecture decisions in `docs/INTEGRATION_DECISIONS.md`. A chat discussion alone does not finalize a decision.
-6. Verify the integrated application after merges. Never mark a feature implemented or tested without evidence.
+**Windows:** double-click **run.bat**, or run this in PowerShell:
 
-## Project dates
+```powershell
+.\run.bat
+```
 
-- **23–25 November 2026:** Member module implementation and basic tests
-- **26–27 November 2026:** Integration and full workflow testing
-- **28–29 November 2026:** Fixes, report, screenshots and demo rehearsal
-- **30 November 2026:** Submission deadline
-- **4–7 December 2026:** Team demonstration and individual viva
+**macOS / Linux:** open a terminal in the project folder:
 
-## Submission and demo
+```bash
+bash run.sh
+```
 
-Provide Java source code or GitHub link and a report (minimum 10 pages) according to the master brief. Prepare a printed report, a working desktop application, and a 5–10 minute demonstration attended by all five members.
+The scripts compile the source, build `dist/MatchBack.jar`, and open the app.
+They use their own project folder even when launched from another directory.
+This is a desktop program; the GitHub page itself cannot run it.
+After installing Java and downloading the project, internet access is not needed.
 
-## References
+## Build and test
 
-Project requirements: *MATCHBACK — MASTER PROJECT BRIEF* and the CS F213 course handout (2026–27). The course handout describes the Java/OOP learning outcomes; the master brief records project-specific requirements and deadlines.
+Windows (PowerShell):
+
+```powershell
+.\build.bat
+.\test.bat
+```
+
+macOS / Linux:
+
+```bash
+bash build.sh
+bash test.sh
+```
+
+Tests use temporary files and run without a display. They check scoring,
+category normalization, status search, persistence, closure rollback, pairing,
+and poster content/private-detail exclusion.
+
+After building, you can also run the JAR from the **project folder**:
+
+```text
+java -jar dist/MatchBack.jar
+```
+
+Build outputs are generated locally, not committed to GitHub.
+
+## First run and demo data
+
+The app starts empty. Use **Report an Item** to add reports. It creates
+`data/reports.csv` on the first save. Keep this file to preserve your work.
+Actual local data is excluded from Git.
+
+For fictional demo reports, **before entering your own reports**, create a `data`
+folder and copy `examples/reports-demo.csv` into it as `reports.csv`. Do not replace
+an existing reports file you want to keep. Restart the app after copying.
+
+Demo: choose missing report `DEMO-L1` in Possible Matches. `DEMO-F1` scores 100/100.
+The other found report scores lower. Confirm a return to close both reports,
+then restart to demonstrate persistence.
+
+## Features
+
+- Lost/found registration and a fixed category dropdown.
+- Active/completed lists and search by public details or status.
+- Ranked scores using category, colour, location, dates, and description.
+- Side-by-side comparison and scoring reasons.
+- Potential-match animation for newly saved reports scoring at least 70.
+- Pair reports and close both cases, preserving reciprocal report IDs.
+- Close a missing report individually after return.
+- Editable lost/found posters with system printing.
+- Validation, exception messages, and save-failure rollback.
+
+Posters: select an **active** report in My Reports, choose **Create poster for
+selected report**, edit if needed, then Print. You can save a PDF if your computer
+has a PDF printer. Preview edits do not change stored reports.
+
+Scores indicate similarity, not proof of ownership. The demonstration has no
+authentication or encrypted storage. Historical private notes remain compatible
+with older files but are excluded from search and posters.
+
+## Screenshots
+
+Captured from the running app with fictional demo data:
+
+![Reports dashboard](docs/screenshots/01-reports.png)
+![Report form](docs/screenshots/02-report-form.png)
+![Possible matches and score explanations](docs/screenshots/03-matches.png)
+![Lost-item poster preview](docs/screenshots/04-poster.png)
+
+## Code and five-person explanation split
+
+| Person | Files | Main topic |
+| --- | --- | --- |
+| 1 | ItemReport, LostItem, FoundItem, ItemCategory | Models, encapsulation, inheritance |
+| 2 | RegistrationPanel, ReportsPanel, UiSupport, PosterDialog | Forms, search, events, posters, errors |
+| 3 | MatchingStrategy, RuleBasedMatcher, MatchResult | Strategy, scoring, keyword overlap, Comparable |
+| 4 | MatchBackApp, MatchingPanel, ReportDisplay | Startup, coordination, comparison, closure |
+| 5 | ReportRepository, CsvReportRepository, CsvSupport, TestMatchBack | CSV persistence, copying/rollback, tests |
+
+Source is under `src/matchback`. See [COURSE_GUIDE.md](COURSE_GUIDE.md) for code
+explanations and [integration decisions](docs/INTEGRATION_DECISIONS.md).
+
+## Troubleshooting
+
+- **Java/javac missing:** install a JDK, check PATH/JAVA_HOME, reopen the terminal.
+- **JDK too old:** install JDK 11 or newer; compilation targets Java 11.
+- **No window:** run in a desktop session, not GitHub or a headless server.
+- **CSV startup error:** back up your data file before inspecting or moving it
+  aside to start empty. Do not remove reports you need.
+- **Printing unavailable:** install/configure a printer or PDF printer.
+
+The formal project report and printed report/demo are separate submission
+requirements; this repository does not claim they are completed.
